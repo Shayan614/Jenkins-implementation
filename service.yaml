@@ -6,11 +6,9 @@ metadata:
     app: jenkins-cicd-demo
 spec:
   type: NodePort
-  # Route traffic to pods with the deployment's app label.
   selector:
     app: jenkins-cicd-demo
   ports:
-    # Forward node port 30080 to the Flask port.
     - port: 5000
       targetPort: 5000
       nodePort: 30080

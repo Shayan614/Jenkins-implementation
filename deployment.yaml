@@ -6,7 +6,6 @@ metadata:
     app: jenkins-cicd-demo
 spec:
   replicas: 1
-  # The selector must match the labels on the pods.
   selector:
     matchLabels:
       app: jenkins-cicd-demo
@@ -21,14 +20,12 @@ spec:
           imagePullPolicy: Always
           ports:
             - containerPort: 5000
-          # Restart the container if repeated health checks fail.
           livenessProbe:
             httpGet:
               path: /health
               port: 5000
             initialDelaySeconds: 5
             periodSeconds: 10
-          # Send service traffic only while the app is ready.
           readinessProbe:
             httpGet:
               path: /health

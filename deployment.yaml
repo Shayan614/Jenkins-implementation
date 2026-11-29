@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jenkins-cicd-demo
+  labels:
+    app: jenkins-cicd-demo
+spec:
+  replicas: 1
+  # The selector must match the labels on the pods.
+  selector:
+    matchLabels:
+      app: jenkins-cicd-demo
+  template:
+    metadata:
+      labels:
+        app: jenkins-cicd-demo
+    spec:
+      containers:
+        - name: jenkins-cicd-demo
+          image: shayanbaig201/jenkins-cicd-demo:1.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          # Restart the container if repeated health checks fail.
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          # Send service traffic only while the app is ready.
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 2
+            periodSeconds: 5

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jenkins CI/CD Demonstration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="card">
+        <nav aria-label="Main navigation">
+            <a href="{{ url_for('home') }}" aria-current="page">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+        </nav>
+        <h1>Jenkins CI/CD Demonstration</h1>
+        <span class="version">Version {{ version }}</span>
+        <p>Welcome to the DevOps demo. This small Flask app will show how a code change makes its way to a running website.</p>
+    </main>
+</body>
+</html>

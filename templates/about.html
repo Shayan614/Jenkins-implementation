@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About the demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="card">
+        <nav aria-label="Main navigation">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}" aria-current="page">About</a>
+        </nav>
+        <h1>About the demo</h1>
+        <p>This app demonstrates automated CI/CD. GitHub stores the code, Jenkins runs the tests and builds a Docker image, and Kubernetes runs the app.</p>
+    </main>
+</body>
+</html>

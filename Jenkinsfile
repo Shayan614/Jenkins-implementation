@@ -25,6 +25,18 @@ pipeline {
             }
         }
 
+        stage('Docker Hub Authentication') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-credentials', usernameVariable: 'DOCKERHUB_USER', passwordVariable: 'DOCKERHUB_TOKEN')]) {
+                    // Authenticate before Docker may need to pull the Python image.
+                    powershell '''
+                        $env:DOCKERHUB_TOKEN | docker login -u $env:DOCKERHUB_USER --password-stdin
+                        if ($LASTEXITCODE -ne 0) { exit 1 }
+                    '''
+                }
+            }
+        }
+
         stage('Install Dependencies & Test') {
             steps {
                 // Test the checked-out files in a disposable Python container.
@@ -44,16 +56,10 @@ pipeline {
 
         stage('Push Docker Image') {
             steps {
-                withCredentials([usernamePassword(credentialsId: 'dockerhub-credentials', usernameVariable: 'DOCKERHUB_USER', passwordVariable: 'DOCKERHUB_TOKEN')]) {
-                    // Pass the token through standard input.
-                    powershell '''
-                        $env:DOCKERHUB_TOKEN | docker login -u $env:DOCKERHUB_USER --password-stdin
-                        if ($LASTEXITCODE -ne 0) { exit 1 }
-
-                        docker push "${env:IMAGE_NAME}:${env:IMAGE_TAG}"
-                        if ($LASTEXITCODE -ne 0) { exit 1 }
-                    '''
-                }
+                powershell '''
+                    docker push "${env:IMAGE_NAME}:${env:IMAGE_TAG}"
+                    if ($LASTEXITCODE -ne 0) { exit 1 }
+                '''
             }
         }
 

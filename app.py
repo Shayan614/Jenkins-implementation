@@ -1,7 +1,7 @@
 from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
-APP_VERSION = "1.0"
+APP_VERSION = "2.0"
 
 
 @app.route("/")
